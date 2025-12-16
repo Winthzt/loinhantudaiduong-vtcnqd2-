@@ -1,0 +1,281 @@
+  :root {
+     --sea-1: #0077be;
+     --sea-2: #001f3f;
+     --glass: rgba(255, 255, 255, 0.15);
+     --accent: #80deea;
+     --text: #e0f7fa;
+ }
+ 
+ html,
+ body {
+     height: 100%;
+     margin: 0;
+     padding: 0;
+     font-family: 'Playfair Display', serif;
+     color: var(--text);
+     /* cho phép cuộn khi cần (quan trọng để sửa lỗi thanh trượt) */
+     overflow-y: auto;
+     background: linear-gradient(180deg, var(--sea-1) 0%, var(--sea-2) 100%);
+     background-attachment: fixed;
+     -webkit-font-smoothing: antialiased;
+ }
+ /* Background image nhẹ */
+ 
+ body::before {
+     content: "";
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background: url('image\eab53cdc178c4701cf74b2fe8e5fe5d9.jpg') center/cover no-repeat;
+     opacity: 0.28;
+     pointer-events: none;
+     animation: lightMove 12s infinite alternate ease-in-out;
+     z-index: 0;
+ }
+ 
+ @keyframes lightMove {
+     0% {
+         transform: translateY(0px);
+     }
+     100% {
+         transform: translateY(-22px);
+     }
+ }
+ /* ====== Container như bong bóng (đặt tương đối) ====== */
+ 
+ .container {
+     background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.03));
+     backdrop-filter: blur(8px);
+     padding: 30px 36px;
+     border-radius: 18px;
+     border: 1px solid rgba(255, 255, 255, 0.18);
+     max-width: 820px;
+     margin: 48px auto;
+     text-align: center;
+     box-shadow: 0 10px 30px rgba(0, 200, 255, 0.14);
+     animation: fadeIn 0.9s ease;
+     position: relative;
+     z-index: 2;
+     /* trên background */
+     /* giới hạn chiều cao + cho phép cuộn riêng cho từng container khi nội dung dài */
+     max-height: calc(100vh - 120px);
+     overflow-y: auto;
+     -webkit-overflow-scrolling: touch;
+ }
+ /* ẩn scrollbar dọc nhưng vẫn cho cuộn (tùy chọn), hoặc để comment nếu muốn hiện */
+ 
+ .container::-webkit-scrollbar {
+     width: 8px;
+ }
+ 
+ .container::-webkit-scrollbar-thumb {
+     background: rgba(255, 255, 255, 0.08);
+     border-radius: 6px;
+ }
+ 
+ .container::-webkit-scrollbar-track {
+     background: transparent;
+ }
+ 
+ @keyframes fadeIn {
+     from {
+         opacity: 0;
+         transform: translateY(14px);
+     }
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+ /* Tiêu đề */
+ 
+ h1,
+ h2 {
+     font-family: 'Great Vibes', cursive;
+     font-size: 3rem;
+     color: #b2ebf2;
+     text-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
+     margin: 6px 0 12px;
+ }
+ 
+ h3 {
+     margin-top: 0;
+     font-size: 1.2rem;
+     color: #d6f6fb;
+     opacity: 0.95;
+ }
+ 
+ .steps p,
+ .intro p,
+ .tips p {
+     line-height: 1.7;
+     font-size: 1.02rem;
+     color: var(--text);
+     margin: 10px 0;
+ }
+ 
+ .steps {
+     margin-top: 6px;
+ }
+ 
+ .steps p {
+     font-weight: 600;
+ }
+ 
+ hr {
+     border: none;
+     height: 1px;
+     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+     margin: 18px 0;
+ }
+ 
+ .quote {
+     font-style: italic;
+     margin: 20px auto;
+     color: #bfeff6;
+     padding: 14px 18px;
+     border-left: 3px solid var(--accent);
+     background-color: rgba(255, 255, 255, 0.04);
+     max-width: 90%;
+     text-align: center;
+     border-radius: 8px;
+ }
+ 
+ button {
+     display: inline-block;
+     margin-top: 18px;
+     padding: 12px 34px;
+     background: rgba(255, 255, 255, 0.12);
+     color: #cff9ff;
+     border: 1.6px solid rgba(255, 255, 255, 0.12);
+     border-radius: 999px;
+     font-size: 1rem;
+     font-weight: 700;
+     cursor: pointer;
+     transition: transform .2s ease, box-shadow .2s ease, background .2s;
+     letter-spacing: 0.6px;
+ }
+ 
+ button.back {
+     margin-top: 15px;
+     background: rgba(255, 255, 255, 0.15);
+     border: 1px solid #4dd0e1;
+     color: #b2ebf2;
+     font-size: 0.9em;
+     border-radius: 30px;
+     padding: 8px 25px;
+     cursor: pointer;
+     transition: all 0.3s ease;
+ }
+ 
+ button.back:hover {
+     background: #4dd0e1;
+     color: #003344;
+ }
+ 
+ button:hover {
+     transform: translateY(-3px);
+     box-shadow: 0 8px 30px rgba(0, 200, 255, 0.08);
+     background: rgba(255, 255, 255, 0.18);
+     color: #003344;
+ }
+ /* input */
+ 
+ input[type="password"] {
+     padding: 10px 12px;
+     font-size: 1rem;
+     border: 1px solid rgba(255, 255, 255, 0.12);
+     border-radius: 8px;
+     margin-top: 10px;
+     width: 72%;
+     max-width: 420px;
+     background-color: rgba(255, 255, 255, 0.06);
+     color: var(--text);
+     text-align: center;
+ }
+ 
+ input::placeholder {
+     color: #b2ebf2;
+     opacity: 0.75;
+ }
+ 
+ .error {
+     color: #ff9b9b;
+     margin-top: 10px;
+     font-weight: 700;
+ }
+ /* bong bóng & cá phía sau: đặt z-index thấp hơn container */
+ 
+ .bubble {
+     position: fixed;
+     bottom: -50px;
+     width: 20px;
+     height: 20px;
+     background: rgba(255, 255, 255, 0.6);
+     border-radius: 50%;
+     animation: rise linear infinite;
+     z-index: 1;
+ }
+ 
+ @keyframes rise {
+     to {
+         transform: translateY(-110vh) scale(1.2);
+         opacity: 0;
+     }
+ }
+ 
+ .fish {
+     position: fixed;
+     bottom: 10%;
+     width: 80px;
+     opacity: 0.85;
+     animation: swim 15s linear infinite;
+     z-index: 1;
+     pointer-events: none;
+ }
+ 
+ @keyframes swim {
+     0% {
+         left: -140px;
+         transform: scaleX(1);
+     }
+     50% {
+         transform: scaleX(1);
+     }
+     51% {
+         transform: scaleX(-1);
+     }
+     100% {
+         left: 110vw;
+         transform: scaleX(-1);
+     }
+ }
+ /* mainCard (nơi văn bản dài) - giữ overflow y auto nếu cần */
+ 
+ #mainCard {
+     /* nếu muốn mainCard chiếm toàn bộ chiều cao có thể điều chỉnh ở đây */
+     /* max-height đã được áp dụng chung cho .container */
+ }
+ /* responsive nhỏ */
+ 
+ @media (max-width:720px) {
+     .container {
+         padding: 20px;
+         margin: 20px 14px;
+         max-width: calc(100% - 28px);
+     }
+     h1 {
+         font-size: 2.4rem;
+     }
+     .steps p,
+     .intro p,
+     .tips p {
+         font-size: 0.98rem;
+     }
+     button {
+         padding: 10px 20px;
+         font-size: 0.95rem;
+     }
+ }
